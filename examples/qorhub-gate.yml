@@ -1,0 +1,23 @@
+name: QorHub Separation-of-Duties Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qorhub-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+      - run: |
+          git fetch origin main:refs/remotes/origin/main
+          git fetch origin 'refs/qorhub/outbox/*:refs/qorhub/outbox/*' || true
+      - uses: ConWan30/qorhub-action@v1
+        with:
+          policy-ref: origin/main

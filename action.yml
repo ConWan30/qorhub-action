@@ -1,0 +1,59 @@
+name: 'QorHub Separation-of-Duties Gate'
+description: 'Fail-closed FIPS 204 ML-DSA-65 receipt gate for multi-agent pull request handoffs'
+author: 'ConWan30'
+
+branding:
+  icon: 'shield'
+  color: 'purple'
+
+inputs:
+  policy-path:
+    description: 'Repository-relative path to sod-policy.json'
+    required: false
+    default: '.qorhub/sod-policy.json'
+  policy-ref:
+    description: 'Git ref from which sod-policy.json is loaded (fail-closed so PR head cannot weaken policy)'
+    required: false
+    default: 'origin/main'
+  head-ref:
+    description: 'Git ref to evaluate against receipts'
+    required: false
+    default: 'HEAD'
+  refs-prefix:
+    description: 'Git ref prefix holding out-of-diff receipt envelopes'
+    required: false
+    default: 'refs/qorhub/outbox'
+  qorhub-version:
+    description: 'Pinned QorHub release tag to download if qorhub-bin is not provided'
+    required: false
+    default: 'v2.0.0-rc.2'
+  qorhub-bin:
+    description: 'Optional path to a preinstalled local qorhub CLI binary (skips download)'
+    required: false
+    default: ''
+  expected-sha256:
+    description: 'Optional 64-char hex SHA-256 pin for the downloaded release archive'
+    required: false
+    default: ''
+  write-summary:
+    description: 'Write a Markdown gate report to GITHUB_STEP_SUMMARY (true or false)'
+    required: false
+    default: 'true'
+
+outputs:
+  verdict:
+    description: 'Gate verdict: ready or not ready'
+  status-code:
+    description: 'Machine status code: CRYPTOGRAPHIC_CHAIN_VALID_UNANCHORED or FAIL_CLOSED_BLOCK'
+  head-sha:
+    description: 'Evaluated commit SHA'
+  tree-hash:
+    description: 'Deterministic worktree SHA-256 digest'
+  builder-seat:
+    description: 'Selected builder seat name, if present'
+  reviewer-seat:
+    description: 'Selected reviewer seat name, if present'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'

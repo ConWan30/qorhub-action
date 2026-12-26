@@ -1,0 +1,24 @@
+{
+  "name": "qorhub-action",
+  "version": "1.0.0",
+  "description": "Reusable GitHub Action enforcing fail-closed FIPS 204 ML-DSA-65 separation-of-duties receipts on pull requests",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/e2e.test.mjs"
+  },
+  "keywords": [
+    "qorhub",
+    "github-action",
+    "ml-dsa-65",
+    "fips-204",
+    "post-quantum",
+    "separation-of-duties",
+    "coding-agents",
+    "ci-gate"
+  ]
+}
