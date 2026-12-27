@@ -91,7 +91,7 @@ function findBinaryInDir(rootDir, binaryNames) {
 }
 
 export async function downloadAndCheckAsset(opts = {}) {
-  const version = opts.version || "v2.0.0-rc.2";
+  const version = opts.version || "v2.0.0-rc.3";
   validateSafeToken(version, "qorhub-version");
 
   const assetName = opts.assetName || resolvePlatformAsset(opts.platform, opts.arch);
@@ -222,7 +222,7 @@ export async function ensureQorhubBin(opts = {}) {
   }
 
   const downloaded = await downloadAndCheckAsset({
-    version: opts.version || "v2.0.0-rc.2",
+    version: opts.version || "v2.0.0-rc.3",
     expectedSha256: opts.expectedSha256,
     downloadBaseUrl: opts.downloadBaseUrl,
     assetName: opts.assetName,

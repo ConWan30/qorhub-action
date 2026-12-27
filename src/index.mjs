@@ -79,7 +79,7 @@ async function main() {
   const policyRef = getInput("policy-ref", "origin/main");
   const headRef = getInput("head-ref", "HEAD");
   const refsPrefix = getInput("refs-prefix", "refs/qorhub/outbox");
-  const qorhubVersion = getInput("qorhub-version", "v2.0.0-rc.2");
+  const qorhubVersion = getInput("qorhub-version", "v2.0.0-rc.3");
   const qorhubBinInput = getInput("qorhub-bin", "");
   const expectedSha256 = getInput("expected-sha256", "");
   const writeSummary = getInput("write-summary", "true").toLowerCase() !== "false";

@@ -6,7 +6,7 @@ Every coding-agent workflow (OpenFactory, Claude Code, Codex, Aider, or custom b
 
 - **Zero external npm dependencies** (`"dependencies": {}`)
 - **Zero cloud service or external API calls** during gate evaluation
-- **100% protocol-compatible** with [`ConWan30/qorhub-openfactory`](https://github.com/ConWan30/qorhub-openfactory) and `qorhub 2.0.0-rc.2` (FIPS 204 ML-DSA-65)
+- **100% protocol-compatible** with [`ConWan30/qorhub-openfactory`](https://github.com/ConWan30/qorhub-openfactory) and `qorhub 2.0.0-rc.3` (FIPS 204 ML-DSA-65)
 
 ---
 
@@ -40,7 +40,7 @@ jobs:
           policy-ref: origin/main
 ```
 
-> **Note on `qorhub` CLI binary:** If `qorhub` is preinstalled on the runner (or passed via `qorhub-bin`), the action runs completely offline. Otherwise, it downloads the pinned release archive for `qorhub-version` and checks its SHA-256 against `expected-sha256` or `SHA256SUMS.txt`. Note that `ConWan30/qorhub` `v2.0.0-rc.2` currently ships `qor-inspector-mcp-*` archives; until standalone `qorhub-*` CLI archives are published on GitHub Releases, pass `qorhub-bin` or preinstall `qorhub` on your runner.
+> **Zero-config `qorhub` CLI binary:** Out of the box, `uses: ConWan30/qorhub-action@v1` automatically downloads the pinned `qorhub` CLI release archive for `qorhub-version` (default `v2.0.0-rc.3`, available for Linux `x86_64`, macOS `arm64`, and Windows `x86_64`) and checks its SHA-256 against `expected-sha256` or `SHA256SUMS.txt`. If `qorhub` is already preinstalled on the runner (or passed via `qorhub-bin`), the action skips downloading and runs completely offline.
 
 ---
 
@@ -52,7 +52,7 @@ jobs:
 | `policy-ref` | `origin/main` | Git ref from which `sod-policy.json` is loaded (`git show <policy-ref>:<policy-path>`). Fails closed so a PR branch cannot weaken its own policy. |
 | `head-ref` | `HEAD` | Git ref evaluated against builder and reviewer receipts. |
 | `refs-prefix` | `refs/qorhub/outbox` | Git ref prefix holding out-of-diff receipt envelopes (`<refs-prefix>/<seat>`). |
-| `qorhub-version` | `v2.0.0-rc.2` | Pinned release tag used when auto-downloading the `qorhub` binary. |
+| `qorhub-version` | `v2.0.0-rc.3` | Pinned release tag used when auto-downloading the `qorhub` binary. |
 | `qorhub-bin` | `""` | Optional path to a preinstalled `qorhub` CLI binary (skips download). |
 | `expected-sha256` | `""` | Optional 64-character hex SHA-256 pin for the downloaded release archive. |
 | `write-summary` | `"true"` | Append a Markdown gate report table to `$GITHUB_STEP_SUMMARY`. |
